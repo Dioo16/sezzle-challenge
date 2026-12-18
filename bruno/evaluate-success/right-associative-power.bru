@@ -1,0 +1,32 @@
+meta {
+  name: Right-associative power
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "2 ^ 3 ^ 2",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("result is 512", function() {
+    expect(res.body.result).to.equal(512);
+  });
+}

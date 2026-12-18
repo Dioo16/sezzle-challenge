@@ -1,0 +1,32 @@
+meta {
+  name: Scientific RAD
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "cos(pi) + tan(pi / 4)",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("result is 0", function() {
+    expect(res.body.result).to.be.closeTo(0, 0.0000001);
+  });
+}

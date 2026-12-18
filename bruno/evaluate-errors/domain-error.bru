@@ -1,0 +1,32 @@
+meta {
+  name: Domain error
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "sqrt(-9)",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 422", function() {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code is DOMAIN_ERROR", function() {
+    expect(res.body.error.code).to.equal("DOMAIN_ERROR");
+  });
+}

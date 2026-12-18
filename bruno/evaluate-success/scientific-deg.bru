@@ -1,0 +1,36 @@
+meta {
+  name: Scientific DEG
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "sin(30) + sqrt(25) * 2",
+    "angleMode": "DEG"
+  }
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("result is 10.5", function() {
+    expect(res.body.result).to.be.closeTo(10.5, 0.0000001);
+  });
+
+  test("angle mode is DEG", function() {
+    expect(res.body.angleMode).to.equal("DEG");
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Trig singularity
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "tan(90)",
+    "angleMode": "DEG"
+  }
+}
+
+tests {
+  test("status is 422", function() {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code is TRIG_SINGULARITY", function() {
+    expect(res.body.error.code).to.equal("TRIG_SINGULARITY");
+  });
+}

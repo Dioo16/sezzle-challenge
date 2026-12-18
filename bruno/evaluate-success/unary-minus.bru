@@ -1,0 +1,32 @@
+meta {
+  name: Unary minus binds looser than power
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "-2 ^ 2",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("result is -4", function() {
+    expect(res.body.result).to.equal(-4);
+  });
+}

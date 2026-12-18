@@ -1,0 +1,32 @@
+meta {
+  name: Division by zero
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "10 / 0",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 422", function() {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code is DIVISION_BY_ZERO", function() {
+    expect(res.body.error.code).to.equal("DIVISION_BY_ZERO");
+  });
+}

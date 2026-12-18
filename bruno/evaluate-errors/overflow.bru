@@ -1,0 +1,32 @@
+meta {
+  name: Overflow
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "171!",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 422", function() {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code is OVERFLOW", function() {
+    expect(res.body.error.code).to.equal("OVERFLOW");
+  });
+}

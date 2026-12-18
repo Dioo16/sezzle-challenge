@@ -1,0 +1,29 @@
+meta {
+  name: Unsupported content type
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: text/plain
+}
+
+body:text {
+  1+1
+}
+
+tests {
+  test("status is 415", function() {
+    expect(res.status).to.equal(415);
+  });
+
+  test("code is UNSUPPORTED_MEDIA_TYPE", function() {
+    expect(res.body.error.code).to.equal("UNSUPPORTED_MEDIA_TYPE");
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Wrong method
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 405", function() {
+    expect(res.status).to.equal(405);
+  });
+
+  test("code is METHOD_NOT_ALLOWED", function() {
+    expect(res.body.error.code).to.equal("METHOD_NOT_ALLOWED");
+  });
+}

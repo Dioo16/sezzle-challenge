@@ -1,0 +1,36 @@
+meta {
+  name: Implicit multiplication rejected
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "2pi",
+    "angleMode": "RAD"
+  }
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("code is SYNTAX_ERROR", function() {
+    expect(res.body.error.code).to.equal("SYNTAX_ERROR");
+  });
+
+  test("position is present", function() {
+    expect(res.body.error.position).to.be.a("number");
+  });
+}

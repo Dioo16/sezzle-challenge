@@ -1,0 +1,32 @@
+meta {
+  name: Invalid angle mode
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/evaluate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "expression": "sin(1)",
+    "angleMode": "GRAD"
+  }
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("code is INVALID_REQUEST", function() {
+    expect(res.body.error.code).to.equal("INVALID_REQUEST");
+  });
+}
